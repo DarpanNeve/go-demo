@@ -12,7 +12,6 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/sriniously/go-boilerplate/internal/config"
 	"github.com/sriniously/go-boilerplate/internal/database"
-	"github.com/sriniously/go-boilerplate/internal/lib/job"
 	loggerPkg "github.com/sriniously/go-boilerplate/internal/logger"
 )
 
@@ -23,7 +22,6 @@ type Server struct {
 	DB            *database.Database
 	Redis         *redis.Client
 	httpServer    *http.Server
-	Job           *job.JobService
 }
 
 func New(cfg *config.Config, logger *zerolog.Logger, loggerService *loggerPkg.LoggerService) (*Server, error) {
@@ -45,14 +43,6 @@ func New(cfg *config.Config, logger *zerolog.Logger, loggerService *loggerPkg.Lo
 
 	if err := redisClient.Ping(ctx).Err(); err != nil {
 		logger.Error().Err(err).Msg("Failed to connect to Redis, continuing without Redis")
-
-	}
-
-	jobService := job.NewJobService(logger, cfg)
-	jobService.InitHandlers(cfg, logger)
-
-	if err := jobService.Start(); err != nil {
-		return nil, err
 	}
 
 	server := &Server{
@@ -61,7 +51,6 @@ func New(cfg *config.Config, logger *zerolog.Logger, loggerService *loggerPkg.Lo
 		LoggerService: loggerService,
 		DB:            db,
 		Redis:         redisClient,
-		Job:           jobService,
 	}
 
 	return server, nil
@@ -97,10 +86,6 @@ func (s *Server) Shutdown(ctx context.Context) error {
 
 	if err := s.DB.Close(); err != nil {
 		return fmt.Errorf("failed to close database connection: %w", err)
-	}
-
-	if s.Job != nil {
-		s.Job.Stop()
 	}
 
 	return nil

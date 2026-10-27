@@ -10,7 +10,6 @@ type Middlewares struct {
 	Auth            *AuthMiddleware
 	ContextEnhancer *ContextEnhancer
 	Tracing         *TracingMiddleware
-	RateLimit       *RateLimitMiddleware
 }
 
 func NewMiddlewares(s *server.Server) *Middlewares {
@@ -24,6 +23,5 @@ func NewMiddlewares(s *server.Server) *Middlewares {
 		Auth:            NewAuthMiddleware(s),
 		ContextEnhancer: NewContextEnhancer(s),
 		Tracing:         NewTracingMiddleware(s, nrApp),
-		RateLimit:       NewRateLimitMiddleware(s),
 	}
 }

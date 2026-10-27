@@ -8,10 +8,8 @@ Production-ready Go REST API boilerplate built on [Huma](https://huma.rocks) and
 - Interactive API docs at `/docs`, spec at `/openapi.json` and `/openapi.yaml`
 - Clerk JWT authentication as per-operation Huma middleware
 - PostgreSQL via pgx/v5, embedded Tern migrations, PG error to HTTP error mapping
-- Asynq background jobs on Redis with priority queues and a welcome-email task
-- Resend transactional email with HTML templates
 - Zerolog structured logging with request context, New Relic APM, tracing and log forwarding
-- Per-IP rate limiting, CORS, secure headers, request IDs, panic recovery
+- CORS, secure headers, request IDs, panic recovery
 - Health endpoint reporting database and Redis status
 - Environment config via koanf with validation
 
@@ -23,8 +21,7 @@ internal/
   config/ database/ logger/ server/
   router/ handler/ middleware/
   service/ repository/ model/
-  errs/ sqlerr/ lib/{email,job}/
-templates/emails/     HTML email templates
+  errs/ sqlerr/
 docs/llm_context.md   architecture and reusable registry
 ```
 

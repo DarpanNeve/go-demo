@@ -33,7 +33,6 @@ func NewRouter(s *server.Server, h *handler.Handlers) http.Handler {
 	return chain(
 		recordRoute(mux),
 		middleware.RequestID(),
-		middlewares.RateLimit.Limit(),
 		middlewares.Global.CORS(),
 		middlewares.Global.Secure(),
 		middlewares.Tracing.Trace(),
