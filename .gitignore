@@ -1,0 +1,16 @@
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+.DS_Store
+go.work
+go.work.sum
+config.toml
+.idea
+.vscode
+.env
+tmp/
+scripts/
